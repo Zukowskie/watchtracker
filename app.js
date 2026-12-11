@@ -112,6 +112,19 @@ async function openVideo(v) {
     $('player').hidden = false;
     show(progress.fraction);
     await swReady();
+    video.querySelectorAll('track').forEach(t => t.remove());
+    for (const [lang, label] of [['en', 'English'], ['es', 'Español']]) {
+      if (!v[lang]) continue;
+      const r = await fetch(`${base}${encodeURIComponent(v[lang])}?alt=media&supportsAllDrives=true`,
+                            { headers: { Authorization: `Bearer ${access.token}` } });
+      if (!r.ok) continue;
+      const track = document.createElement('track');
+      track.kind = 'subtitles';
+      track.label = label;
+      track.srclang = lang;
+      track.src = URL.createObjectURL(new Blob([await r.text()], { type: 'text/vtt' }));
+      video.append(track);
+    }
     start(firstGap());
     say('');
   } catch (err) { say(err.message); }
