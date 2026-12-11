@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class videos</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; }
+  video { width: 100%; background: #000; }
+  button { font: inherit; padding: .4rem .8rem; margin: .2rem 0; cursor: pointer; }
+  li button { width: 100%; text-align: left; }
+  progress { width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1>Class videos</h1>
+<p id="status" role="status">Sign in with your school Google account.</p>
+<div id="signin"></div>
+<button id="allow" hidden>Allow video access</button>
+<ul id="list" hidden></ul>
+<section id="player" hidden>
+  <h2 id="title"></h2>
+  <video id="video" controls playsinline controlslist="nodownload" disablepictureinpicture></video>
+  <progress id="bar" max="1" value="0"></progress>
+  <p id="pct"></p>
+</section>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="https://accounts.google.com/gsi/client" async onload="initGoogle()"></script>
+</body>
+</html>
